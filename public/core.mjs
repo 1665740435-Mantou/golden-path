@@ -35,7 +35,7 @@ function matchedTime(text){
    const [,hour,min,period]=m
    if(!min&&!period)continue
    const prefix=s.slice(0,m.index)
-   if(!period&&(/(?:timecode|timestamp|footage|replay|clip at)\s*$/i.test(prefix)||ratios.has(m[0])&&/video|screen|render|ratio|crop|edit|format|export|portrait|landscape|poster|cover|frame|vertical/i.test(s)&&!/\bat\s*$/i.test(prefix)))continue
+   if(!period&&(/(?:timecode|timestamp|footage|replay|clip at)\s*:?\s*$/i.test(prefix)||ratios.has(m[0])&&/video|screen|render|ratio|crop|edit|format|export|portrait|landscape|poster|cover|frame|vertical/i.test(s)&&!/\bat\s*$/i.test(prefix)))continue
    let h=Number(hour),mi=Number(min||0)
    if(mi>59||h>23||period&&(h<1||h>12))throw Error('Enter a valid time, such as 15:30 or 3:30 PM.')
    if(period)h=h%12+(period.toLowerCase()==='p'?12:0)
@@ -69,6 +69,8 @@ export function parseDuration(text){
 export function durationMinutes(value){
  const s=String(value||'').trim()
  if(/^\d+(\.\d+)?$/.test(s))return Math.round(Number(s))
+ const days=/^(\d+(?:\.\d+)?)\s*days?$/i.exec(s)
+ if(days)return Math.round(Number(days[1])*1440)
  const m=/^(?:(\d+(?:\.\d+)?)h)?(?:(\d+(?:\.\d+)?)min)?$/i.exec(parseDuration(s))
  return m?Math.round(Number(m[1]||0)*60+Number(m[2]||0)):0
 }

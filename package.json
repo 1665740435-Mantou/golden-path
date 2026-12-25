@@ -7,6 +7,8 @@
   },
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test tests/core.test.mjs"
+    "test": "node --test tests/core.test.mjs tests/entry.test.mjs",
+    "build": "node scripts/check-build.mjs",
+    "example": "node examples/handoff.mjs"
   }
 }
