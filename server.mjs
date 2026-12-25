@@ -9,7 +9,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, 'public');
 // Serve only the local distribution file, never the node_modules directory.
 fs.copyFileSync(path.join(__dirname,'node_modules/gsap/dist/gsap.min.js'),path.join(PUBLIC_DIR,'gsap.min.js'));
-const PORT = Number(process.env.GOLDEN_PATH_PORT || 4180);
+let PORT = Number(process.env.GOLDEN_PATH_PORT || 4180);
 
 const auto=process.env.GP_AUTO_REVIEW!=='0';
 const localOnly=true;
@@ -168,6 +168,7 @@ if (auto) setInterval(async () => {
 }, 60 * 1000);
 
 server.listen(PORT, '127.0.0.1', () => {
+  PORT = server.address().port;
   const now = getBeijingNow();
   loadState();
   console.log(`[Golden Path V2] Listening on http://127.0.0.1:${PORT}/ (Beijing ${now.ymd} ${now.hm})`);

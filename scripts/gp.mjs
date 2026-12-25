@@ -32,7 +32,7 @@ function parse(){
     if(i+1>=args.length||args[i+1].startsWith('--'))throw Error('Parameters require content '+a);
     flags[key]=args[++i];
   }
-  if(flags.mod&&flags.mod!=='auto'&&!modules.includes(flags.mod)&&!['Handoffs','Milestone'].includes(flags.mod))throw Error('Can not get folder: %s: %Service');
+  if(flags.mod&&flags.mod!=='auto'&&!modules.includes(flags.mod)&&!['Handoffs','Milestone'].includes(flags.mod))throw Error('Unknown category. Use help to list categories.');
 }
 const format=r=>`${r.id}  ${r.done?'✓':r.taken?'Received':'·'} [${r.mod}] ${r.time?r.time+' ':''}${r.text}${r.dur?' · '+r.dur:''}${r.result?' → '+r.result:''}`;
 function describe({id,mod,item:a,date,floor}) {
@@ -45,7 +45,7 @@ function choose(state,date,q){
   let row=records.find(e=>e.id===id);
   if(cmd==='take')row=records.find(e=>e.slot==='yesterday'&&(e.id===id||e.item.origin===id));
   if(row)return row;
-  if(flags.id||!['done','undo','take','pin','unpin'].includes(cmd))throw Error('Here you go list or find We got a match ID Then we’ll operate');
+  if(flags.id||!['done','undo','take','pin','unpin'].includes(cmd))throw Error('No matching ID. Use list or find to select an item.');
   if(!q)throw Error('Please give me a hand-off ID or keywords');
   const candidates=records.filter(e=>{
     if(cmd==='take')return e.slot==='yesterday'&&!e.item.taken;
@@ -59,7 +59,7 @@ function choose(state,date,q){
   const exact=hits.filter(e=>short(e.item.text)===short(q));
   if(exact.length)hits=exact;
   if(hits.length===1)return hits[0];
-  if(!hits.length)throw Error('I’m not sure I can get a proper signature');
+  if(!hits.length)throw Error('No matching item for this command.');
   const err=Error('Matches multiple, not changed. Please specify ID\n'+hits.map(e=>format(describe(e))).join('\n'));
   err.matches=hits.map(describe);
   throw err;
@@ -144,7 +144,7 @@ async function main(){
       return {state,info:{date:target,count:items.length,items,dryRun:!!dry}};
     };
     const {info}=dry?capture(loadState(now),now):transaction(capture);
-    return print(info,[(dry?'Preview':'Added')+' '+info.date+' · '+info.count+' Chang',...info.items.map(format)].join('\n'));
+    return print(info,[(dry?'Preview':'Added')+' '+info.date+' · '+info.count+' items',...info.items.map(format)].join('\n'));
   }
   const {info}=dry?mutation(loadState(now),date,q,now):transaction((s,n)=>mutation(s,flags.date||n.ymd,q,n));
   const labels={add:flags.done?'Recorded completed':'Added',edit:'Modified',move:'Altered',done:'Done',undo:'Paste',take:'Catched',copy:'Copyed',pin:'Set as Main Line',unpin:'Main Line Undoed',summit:'Mountaintop set',floor:'Added floor'};
