@@ -2,7 +2,7 @@
 
 **A local planner for long-form video research and editing.**
 
-**Limited license.** MIT covers only the [listed source files](LICENSING.md). Earlier code, dependencies, media and branding are outside this grant.
+**[Source license and exclusions](LICENSING.md)** — MIT covers the listed planner, server, CLI and tests. GSAP retains its own Standard License. Icons, artwork, audio and planner data are excluded.
 
 ## Try a handoff in a disposable planner
 
