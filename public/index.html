@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Golden Path · Today</title>
+<link rel="icon" href="./mark.svg">
+<script src="./appearance.js"></script>
+<link rel="stylesheet" href="./desk.css">
+<link rel="stylesheet" href="./components.css">
+<link rel="stylesheet" href="./responsive.css">
+<script defer src="./gsap.min.js"></script>
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#workspace">Jump to Workspace</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#compass" data-nav="compass" aria-label="Golden Road, back to today’s compass"><img src="./mark.svg" width="37" height="37" alt=""><span>Golden Path</span></a>
+    <nav aria-label="Main Navigator" id="mainNav" class="nav-row">
+      <span class="nav-line" aria-hidden="true"></span>
+      <a data-nav="compass" href="#compass" aria-current="page"><i data-icon="compass"></i>Today</a>
+      <a data-nav="map" href="#map"><i data-icon="map"></i>Roadmap</a>
+      <a data-nav="vault" href="#vault"><i data-icon="vault"></i>Library</a>
+    </nav>
+    <div class="tools">
+      <button id="searchBtn" class="search-trigger" data-act="search" aria-label="Search for Indentations, Ctrl K"><i data-icon="search"></i><span>Search</span><kbd>Ctrl K</kbd></button>
+      <button id="syncBadge" class="sync" data-sync="wait" data-act="sync" title="Connect to the home desk" aria-label="Connect to the home desk"><i data-icon="cloud"></i><span>Connecting</span></button>
+      <button id="soundBtn" class="icon" data-act="sound" aria-label="Close Sound" title="Close Sound"><i data-icon="sound"></i></button>
+      <button id="themeBtn" class="icon" data-act="theme" aria-label="Colour" title="Colour"><i data-icon="sun"></i></button>
+    </div>
+  </div>
+</header>
+<main id="workspace" class="wrap" tabindex="-1">
+  <div id="warning" role="alert" hidden></div>
+  <section class="panorama" id="hero" aria-label="Main Line and Progress">
+    <div class="landscape" id="scenery" aria-hidden="true"></div>
+    <div id="heroBody" class="hero-body">
+      <div class="skeleton small"></div><div class="skeleton large"></div>
+    </div>
+    <div class="summit-readout" id="readout"></div>
+  </section>
+  <section id="capture" aria-label="Write it down">
+    <form id="composer" autocomplete="off">
+      <label class="input-frame">
+        <i data-icon="pen" data-size="20"></i>
+        <input id="padIn" type="text" placeholder="Add a task, such as 3:30 PM replay review" aria-label="Task description" maxlength="12000">
+        <kbd class="slash">/</kbd>
+      </label>
+      <div class="routing">
+        <button type="button" class="dock-btn" id="catBtn" data-act="category" aria-haspopup="true"></button>
+        <span class="split"></span>
+        <button type="button" class="dock-btn" id="durBtn" data-act="duration" aria-haspopup="true"></button>
+        <button type="submit" id="stickBtn" class="btn gold"><i data-icon="plus" data-size="18"></i>Add task</button>
+      </div>
+      <div id="predict" aria-live="polite" hidden></div>
+      <span class="slot" aria-hidden="true"></span>
+    </form>
+  </section>
+  <section id="pane-compass" class="pane">
+    <div class="desk-grid">
+      <section class="daily">
+        <div class="subhead">
+          <nav class="subnav" id="dayTabs" aria-label="Today’s plate"></nav>
+          <button class="minor weekly" data-act="week" aria-label="Last  7 The day’s progress" title="Checking for actions and deliveries for nearly seven days"><i data-icon="chart" data-size="16"></i><span>Last  7 days</span></button>
+        </div>
+        <div id="dayBody">
+            <div id="actArea"><div id="actList" class="paper-grid"></div><div id="actFoot"></div></div>
+            <div id="otherList" hidden></div>
+          </div>
+      </section>
+      <aside class="agenda" id="agenda" aria-label="Schedule"></aside>
+    </div>
+    <section class="reviews" aria-label="Daily review">
+      <div id="reviewHead" class="row"></div>
+      <div id="reviewBody"></div>
+    </section>
+  </section>
+  <section id="pane-map" class="pane" hidden>
+    <div id="mapHead" class="row"></div>
+    <div id="towerStack"></div>
+  </section>
+  <section id="pane-vault" class="pane" hidden>
+    <div id="vaultHead" class="row">
+      <nav class="subnav" id="vaultTabs" aria-label="Box Class"></nav>
+      <label class="vault-search"><i data-icon="search" data-size="15"></i><input id="vaultSearch" type="search" aria-label="Search library" placeholder="Search library"></label>
+    </div>
+    <div id="vaultGrid" class="paper-grid"></div>
+    <details id="creed">
+      <summary><i data-icon="compass"></i>Golden Path · Three guidelines<i data-icon="down"></i></summary>
+      <div class="creed-grid">
+        <article><h3>The rules of the way</h3><p>It’s not much. It’s more perfect. It’ll be better than it is. It’d be lazy and not bad. It’II take back the energy that brushes and debris chats consume and leave it to yourself and to your career, 23:30 Close the computer. </p></article>
+        <article><h3>The spiritual dogma</h3><p>Believe in the rightness of the Golden Path, it’s a path that creates value. And when you look away, you believe in yourself. You can keep your emotions steady, you can keep your wind running, you can stay calm. </p></article>
+        <article><h3>Ethical norms</h3><p>Help if you can, and never fall into the ground. Right and wind are the bottom lines, and there is no speculation, no leverage. </p></article>
+      </div>
+    </details>
+  </section>
+  <footer><span class="motto">Finish one small step today. </span><button class="link" data-act="keys">Shortcuts</button></footer>
+</main>
+<div class="overlay" id="effects" aria-hidden="true" inert></div>
+<div id="focusDock" hidden></div>
+<div class="toast" id="toast" hidden><span role="status" aria-live="polite" id="toastMsg"></span><div id="toastButtons"></div></div>
+<div id="popup" popover="manual"></div>
+<dialog id="dialog" aria-labelledby="dialogTitle"><form id="dialogForm" autocomplete="off"></form></dialog>
+<noscript>The desk needs JavaScript, Enable post-renewing in browser. </noscript>
+</body>
+</html>

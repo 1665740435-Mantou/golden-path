@@ -1,0 +1,12 @@
+{
+  "name": "golden-path",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "gsap": "3.15.1"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/core.test.mjs"
+  }
+}
